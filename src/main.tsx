@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  Activity, ArrowDownLeft, ArrowUpRight, Bell, BookOpen, CalendarDays,
+  Activity, ArrowDownLeft, ArrowUpRight, Bell, CalendarDays,
   CarFront, Check, ChevronDown, ChevronRight, CircleHelp, CreditCard,
   FolderKanban, House, LayoutDashboard, Lightbulb, Menu, Plus, Repeat2,
   Settings2, Sparkles, Utensils, Wallet, X
