@@ -1,0 +1,24 @@
+name: Atlas build test
+
+on:
+  push:
+    branches:
+      - feature/atlas-foundation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Compile TypeScript and build Vite
+        run: npm run build
