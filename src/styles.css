@@ -11,3 +11,83 @@
 
 .transaction-edit-button{border:0;background:#f0f6f2;color:#56866b;border-radius:8px;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;flex-shrink:0;margin-left:4px;transition:background .15s,color .15s}.transaction-edit-button:hover{background:#dceee2;color:#2f8057}.transaction-row{gap:10px}
 @media(max-width:760px){.transaction-edit-button{width:28px;height:28px}}
+
+/* Agenda: planner diário */
+.planner-page{display:grid;gap:15px;padding-bottom:8px;color:#26372d}
+.planner-datebar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 2px}
+.planner-eyebrow{display:block;color:#43815f;font-size:9px;font-weight:800;letter-spacing:1.25px;margin-bottom:6px}
+.planner-datebar h2{font-family:Manrope,sans-serif;font-size:18px;letter-spacing:-.4px;margin:0;text-transform:capitalize}
+.planner-calendar-trigger{display:flex;align-items:center;gap:8px;border:1px solid #dfe9e2;background:#fff;color:#39835d;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:700;white-space:nowrap}
+.planner-top-grid,.planner-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.planner-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.planner-card{background:#fff;border:1px solid var(--border);border-radius:15px;padding:18px 19px;min-width:0}
+.planner-card-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.planner-card-heading>span:first-child{display:flex;align-items:center;gap:8px;font-family:Manrope,sans-serif;font-size:12px;font-weight:800;color:#35463b}
+.planner-card-heading svg{color:#438561}
+.planner-chip,.planner-count{font-size:9px;color:#829087;background:#f0f5f1;border-radius:7px;padding:5px 8px;font-weight:700}
+.sleep-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sleep-fields label{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:7px;color:#7d8b81;font-size:10px;font-weight:600}
+.sleep-fields label svg{color:#6f9a7e}
+.sleep-fields input{grid-column:1/-1;width:100%;border:1px solid #e4ece6;background:#fbfdfb;border-radius:8px;padding:9px;color:#34463a;font-size:12px}
+.mood-options{display:flex;justify-content:space-between;gap:5px}
+.mood-options button{border:1px solid transparent;background:transparent;border-radius:9px;padding:5px 4px;display:grid;justify-items:center;gap:5px;min-width:0;flex:1;color:#839087}
+.mood-options button.selected{background:#eff7f1;border-color:#d9eadf}
+.mood-options button span{font-size:23px;line-height:1.2}
+.mood-options button small{font-size:8px;white-space:nowrap}
+.planner-tasks{min-height:280px}
+.planner-addline{display:flex;gap:6px;margin-bottom:12px}
+.planner-addline input{min-width:0;flex:1;border:1px solid #e3ece5;background:#fbfdfb;border-radius:9px;padding:9px 11px;font-size:11px}
+.planner-addline button{border:0;border-radius:9px;background:#e8f4eb;color:#39835d;width:35px;display:grid;place-items:center}
+.planner-task-list{display:grid}
+.planner-task{display:flex;align-items:center;gap:9px;padding:10px 1px;border-top:1px solid #f0f3f0;font-size:11px}
+.planner-task>span{flex:1;overflow-wrap:anywhere;color:#4c5b51}
+.planner-task>span.done{text-decoration:line-through;color:#a0aaa3}
+.planner-check{width:18px;height:18px;border:1px solid #b9c9bd;border-radius:50%;background:white;color:white;display:grid;place-items:center;padding:0;flex-shrink:0}
+.planner-check.checked{background:#39835d;border-color:#39835d}
+.planner-delete{border:0;background:transparent;color:#a5afa8;padding:4px;display:grid;place-items:center}
+.planner-empty{font-size:10px;color:#9aa69e;line-height:1.6;margin:8px 0}
+.planner-add-button{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:8px;background:#eaf4ed;color:#39835d;padding:7px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+.planner-timeline{display:grid;max-height:385px;overflow:auto;padding-right:3px}
+.planner-time-row{display:grid;grid-template-columns:43px 1fr;gap:8px;min-height:28px;border-top:1px solid #f0f3f0;align-items:center}
+.planner-time-row>span{font-size:10px;color:#849187;font-variant-numeric:tabular-nums}
+.planner-time-row>div{min-height:25px;display:grid;align-content:center}
+.planner-event{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#eaf4ed;border-left:3px solid #68a27d;border-radius:5px;padding:5px 7px;color:#36764f;font-size:10px;overflow-wrap:anywhere}
+.planner-event button{border:0;background:transparent;color:#669276;padding:1px;display:grid;place-items:center}
+.planner-notes{display:grid;gap:8px}
+.planner-notes article{display:flex;align-items:flex-start;gap:6px;padding:10px;border:1px solid #edf2ee;border-radius:9px;background:#fbfdfb}
+.planner-notes article>div{flex:1;min-width:0}
+.planner-notes strong{font-size:11px}
+.planner-notes p{font-size:10px;line-height:1.6;color:#7e8b82;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.planner-notes button{border:0;background:transparent;color:#829087;padding:4px}
+.planner-meals{display:grid;gap:9px}
+.planner-meals label{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;font-size:10px;color:#849087}
+.planner-meals input{min-width:0;border:0;border-bottom:1px solid #e5ece7;background:transparent;padding:7px 3px;font-size:10px;color:#34463a}
+.planner-water-count{font-size:10px;color:#438561}
+.planner-water-cups{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.planner-water-cups button{border:1px solid #dfe9e2;background:#fbfdfb;border-radius:8px;color:#9ab9a4;width:30px;height:35px;display:grid;place-items:center;padding:0}
+.planner-water-cups button.filled{background:#e3f2e8;border-color:#bcdcc7;color:#39835d}
+.planner-water-controls{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}
+.planner-water-controls button{border:1px solid #e0e9e3;background:white;border-radius:8px;color:#39835d;padding:6px 10px;font-size:10px;font-weight:700}
+.planner-exercise{display:flex;justify-content:space-between;gap:8px}
+.planner-exercise button{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;border-radius:8px;padding:8px 5px;color:#829087;font-size:10px;text-transform:capitalize}
+.planner-exercise button span{width:15px;height:15px;border:1px solid #b9c9bd;border-radius:50%}
+.planner-exercise button.selected{background:#edf6ef;color:#39835d;border-color:#dcebe0}
+.planner-exercise button.selected span{border:5px solid #39835d}
+.planner-calendar-modal{width:min(100%,430px);position:relative}
+.planner-calendar-modal .modal-header{margin-bottom:14px}
+.planner-calendar-modal .modal-header h2{text-transform:capitalize}
+.planner-month-controls{display:flex;justify-content:flex-end;gap:5px;margin-bottom:9px}
+.planner-month-controls button{border:1px solid #e3ece5;background:#fff;border-radius:8px;width:31px;height:31px;color:#39835d;display:grid;place-items:center}
+.planner-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.planner-weekday{text-align:center;color:#8b978f;font-size:10px;font-weight:700;padding:7px 0}
+.planner-day-blank{height:39px}
+.planner-month-grid>button{height:39px;border:1px solid transparent;background:#fff;border-radius:9px;color:#4a5a4f;font-size:11px;position:relative;display:grid;place-items:center}
+.planner-month-grid>button:hover{background:#f1f7f2}
+.planner-month-grid>button.today{border-color:#b9d9c4;color:#39835d;font-weight:800}
+.planner-month-grid>button.chosen{background:#39835d;color:white;font-weight:800}
+.planner-month-grid>button i,.planner-calendar-footer>span i{position:absolute;width:4px;height:4px;border-radius:50%;background:#d49a42;bottom:5px}
+.planner-month-grid>button.chosen i{background:#fff}
+.planner-calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #edf2ee}
+.planner-calendar-footer>span{display:flex;align-items:center;gap:8px;position:relative;padding-left:12px;color:#859187;font-size:10px}
+.planner-calendar-footer>span i{left:0;bottom:auto}
+@media(max-width:760px){.planner-page{gap:11px}.planner-datebar{align-items:flex-start;flex-direction:column}.planner-datebar h2{font-size:16px}.planner-calendar-trigger{width:100%;justify-content:center}.planner-top-grid,.planner-main-grid,.planner-bottom-grid{grid-template-columns:1fr;gap:11px}.planner-card{padding:15px}.sleep-fields{grid-template-columns:1fr 1fr}.planner-timeline{max-height:320px}.planner-water-cups button{flex:1;max-width:38px}.planner-calendar-modal{max-height:calc(100dvh - 30px);overflow:auto;padding:18px}.planner-day-blank,.planner-month-grid>button{height:36px}.mood-options button small{white-space:normal;text-align:center;font-size:7px}}
