@@ -4,12 +4,14 @@ import {
   Activity, ArrowDownLeft, ArrowUpRight, Bell, CalendarDays,
   CarFront, Check, ChevronDown, ChevronRight, CircleHelp, CreditCard,
   FolderKanban, House, LayoutDashboard, Lightbulb, Menu, Plus, Repeat2,
-  Settings2, Sparkles, Utensils, Wallet, X
+  Settings2, Sparkles, Utensils, Wallet, X, PiggyBank, TrendingUp, History, Trash2
 } from 'lucide-react';
 import './styles.css';
 
 type Tab = 'Início' | 'Agenda' | 'Projetos' | 'Hábitos' | 'Finanças';
 type Transaction = { id: number; name: string; category: string; value: number; type: 'Receita' | 'Despesa'; date: string };
+type ReserveMovement = { id: number; type: 'Entrada' | 'Saída'; value: number; note: string; date: string };
+type Reserve = { id: number; name: string; value: number; kind: string; description: string; movements: ReserveMovement[] };
 
 const navigation: { label: Tab; icon: React.ElementType }[] = [
   { label: 'Início', icon: LayoutDashboard },
@@ -27,6 +29,7 @@ const initialTransactions: Transaction[] = [
 ];
 
 const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const initialReserves: Reserve[] = [];
 
 function App() {
   const [active, setActive] = useState<Tab>('Finanças');
@@ -39,6 +42,12 @@ function App() {
   const [modal, setModal] = useState(false);
   const [draft, setDraft] = useState({ name: '', category: 'Alimentação', type: 'Despesa' as 'Receita' | 'Despesa', value: '' });
   const [notice, setNotice] = useState('');
+  const [reserves, setReserves] = useState<Reserve[]>(initialReserves);
+  const [reserveModal, setReserveModal] = useState<'new' | 'movement' | null>(null);
+  const [reserveDraft, setReserveDraft] = useState({ name: '', value: '', kind: '', description: '' });
+  const [movementDraft, setMovementDraft] = useState({ reserveId: '', type: 'Entrada' as 'Entrada' | 'Saída', value: '', note: '' });
+  const [showReserveHistory, setShowReserveHistory] = useState<number | null>(null);
+  const reserveTotal = useMemo(() => reserves.reduce((sum, reserve) => sum + reserve.value, 0), [reserves]);
 
   const totals = useMemo(() => ({
     income: transactions.filter(t => t.type === 'Receita').reduce((sum, t) => sum + t.value, 0),
@@ -47,6 +56,32 @@ function App() {
   const cardSpend = 1540;
   const expenseRatio = Math.min(100, (totals.expenses / monthlyBudget) * 100);
   const cardRatio = Math.min(100, (cardSpend / cardLimit) * 100);
+
+  const saveReserve = (event: React.FormEvent) => {
+    event.preventDefault();
+    const value = Number(reserveDraft.value.replace(',', '.'));
+    if (!reserveDraft.name.trim() || !Number.isFinite(value) || value < 0) return;
+    setReserves(current => [{ id: Date.now(), name: reserveDraft.name.trim(), value, kind: reserveDraft.kind.trim(), description: reserveDraft.description.trim(), movements: [{ id: Date.now() + 1, type: 'Entrada', value, note: 'Saldo inicial', date: 'Agora' }] }, ...current]);
+    setReserveDraft({ name: '', value: '', kind: '', description: '' });
+    setReserveModal(null);
+    setNotice('Reserva criada nesta sessão. A persistência será implementada posteriormente.');
+  };
+
+  const saveReserveMovement = (event: React.FormEvent) => {
+    event.preventDefault();
+    const value = Number(movementDraft.value.replace(',', '.'));
+    const reserveId = Number(movementDraft.reserveId);
+    if (!reserveId || !Number.isFinite(value) || value <= 0 || !movementDraft.note.trim()) return;
+    const reserve = reserves.find(item => item.id === reserveId);
+    if (!reserve || (movementDraft.type === 'Saída' && value > reserve.value)) {
+      setNotice('Confira o valor: a saída não pode superar o saldo da reserva.');
+      return;
+    }
+    setReserves(current => current.map(item => item.id === reserveId ? { ...item, value: item.value + (movementDraft.type === 'Entrada' ? value : -value), movements: [{ id: Date.now(), type: movementDraft.type, value, note: movementDraft.note.trim(), date: 'Agora' }, ...item.movements] } : item));
+    setMovementDraft({ reserveId: '', type: 'Entrada', value: '', note: '' });
+    setReserveModal(null);
+    setNotice('Movimentação registrada nesta sessão.');
+  };
 
   const saveTransaction = (event: React.FormEvent) => {
     event.preventDefault();
@@ -97,6 +132,20 @@ function App() {
 
           {fullView && <section className="panel categories-panel"><div className="panel-title-row"><div><h2>Orçamento por categoria</h2><p>Limites individuais para o período</p></div><span className="tag">Detalhamento</span></div><div className="category-list">{[{name:'Alimentação',spent:840,limit:1200,icon:Utensils},{name:'Transporte',spent:390,limit:600,icon:CarFront},{name:'Lazer',spent:310,limit:400,icon:Activity},{name:'Casa',spent:720,limit:900,icon:House}].map(c => {const Icon=c.icon;const pct=Math.min(100,c.spent/c.limit*100);return <div className="category-row" key={c.name}><span className="category-icon"><Icon size={17}/></span><div className="category-info"><div className="category-top"><strong>{c.name}</strong><span>{brl(c.spent)} <small>/ {brl(c.limit)}</small></span></div><div className="progress-track thin"><div className="progress-fill" style={{width:pct+'%',background:pct>=80?'#d49a42':'#39835d'}}/></div></div></div>;})}</div></section>}
 
+          <section className="panel savings-panel">
+            <div className="panel-title-row">
+              <div><h2><PiggyBank size={17}/> Poupar</h2><p>Suas reservas e investimentos, cadastrados livremente</p></div>
+              <span className="savings-total-label">Patrimônio guardado</span>
+            </div>
+            <div className="savings-total-row"><strong>{brl(reserveTotal)}</strong><span><TrendingUp size={15}/> {reserves.length} {reserves.length === 1 ? 'reserva' : 'reservas'}</span></div>
+            <div className="savings-actions"><button className="primary-button" onClick={() => setReserveModal('new')}><Plus size={16}/> Nova reserva</button><button className="secondary-button" disabled={reserves.length === 0} onClick={() => { setMovementDraft(d => ({ ...d, reserveId: String(reserves[0]?.id ?? '') })); setReserveModal('movement'); }}><ArrowDownLeft size={16}/> Movimentar</button></div>
+            {reserves.length === 0 ? <div className="savings-empty"><PiggyBank size={22}/><strong>Comece a organizar o que está guardando</strong><p>Cadastre livremente conta, caixinha, CDB, cripto, objetivos ou qualquer reserva.</p></div> : <div className="reserve-list">{reserves.map(reserve => <div className="reserve-item" key={reserve.id}>
+              <div className="reserve-item-top"><span className="reserve-icon"><Wallet size={17}/></span><div className="reserve-info"><strong>{reserve.name}</strong><span>{reserve.kind || 'Reserva personalizada'}{reserve.description ? ' · ' + reserve.description : ''}</span></div><strong className="reserve-value">{brl(reserve.value)}</strong></div>
+              <div className="reserve-item-actions"><button className="text-button" onClick={() => { setMovementDraft(d => ({ ...d, reserveId: String(reserve.id), type: 'Entrada', value: '', note: '' })); setReserveModal('movement'); }}>Adicionar / retirar</button><button className="text-button" onClick={() => setShowReserveHistory(showReserveHistory === reserve.id ? null : reserve.id)}><History size={14}/>{showReserveHistory === reserve.id ? 'Ocultar histórico' : 'Histórico'}</button><button className="text-button danger-button" onClick={() => { setReserves(current => current.filter(item => item.id !== reserve.id)); setNotice('Reserva removida desta sessão.'); }}><Trash2 size={14}/> Excluir</button></div>
+              {showReserveHistory === reserve.id && <div className="reserve-history">{reserve.movements.map(m => <div className="reserve-movement" key={m.id}><span>{m.note} <small>· {m.date}</small></span><strong className={m.type === 'Entrada' ? 'positive' : 'negative'}>{m.type === 'Entrada' ? '+' : '−'} {brl(m.value)}</strong></div>)}</div>}
+            </div>)}</div>}
+          </section>
+
           <section className="content-grid lower-grid"><article className="panel transactions-panel"><div className="panel-title-row"><div><h2>Movimentações recentes</h2><p>Últimos lançamentos registrados</p></div><button className="text-button" onClick={() => setExpanded(!expanded)}>{expanded ? 'Ver menos' : 'Ver todos'} <ChevronRight size={15}/></button></div><div className="transaction-list">{(expanded ? transactions : transactions.slice(0,3)).map(t => <div className="transaction-row" key={t.id}><span className={'transaction-icon ' + (t.type === 'Receita' ? 'income' : 'expense')}>{t.type === 'Receita' ? <ArrowDownLeft size={17}/> : <ArrowUpRight size={17}/>}</span><div className="transaction-info"><strong>{t.name}</strong><span>{t.category} · {t.date}</span></div><strong className={t.type === 'Receita' ? 'positive' : 'transaction-amount'}>{t.type === 'Receita' ? '+' : '−'} {brl(t.value)}</strong></div>)}</div></article>
             <article className="panel insights-panel"><div className="panel-title-row"><div><h2><Sparkles size={17}/> Atlas sugere</h2><p>Análises e oportunidades</p></div></div><div className="insight-item"><span className="insight-badge amber">Planejamento</span><strong>Parcela chegando ao fim</strong><p>Quando uma parcela de R$ 350 terminar, considere direcionar esse valor para sua reserva.</p><button className="text-button" onClick={() => setNotice('Sugestão anotada para consideração. Nenhuma movimentação financeira será feita.')}>Considerar sugestão <ChevronRight size={14}/></button></div><div className="insight-item"><span className="insight-badge green">Orçamento</span><strong>Monitore seus limites</strong><p>O Atlas avisará ao alcançar 80% e 100% dos orçamentos configurados.</p></div></article></section>
 
@@ -106,6 +155,8 @@ function App() {
 
       <nav className="mobile-nav">{navigation.map(item => {const Icon=item.icon;return <button key={item.label} className={active===item.label?'mobile-nav-item active':'mobile-nav-item'} onClick={()=>setActive(item.label)}><Icon size={19}/><span>{item.label}</span></button>;})}</nav>
 
+      {reserveModal === 'new' && <div className="modal-backdrop" onClick={() => setReserveModal(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-header"><div><h2>Nova reserva</h2><p>Nome e classificação são livres; preencha apenas o que desejar.</p></div><button className="icon-button" onClick={() => setReserveModal(null)} aria-label="Fechar"><X size={18}/></button></div><form onSubmit={saveReserve}><label>Nome da reserva<input required value={reserveDraft.name} onChange={e => setReserveDraft(d => ({ ...d, name: e.target.value }))} placeholder="Ex.: Nubank — Caixinha"/></label><label>Saldo atual (R$)<input required type="number" min="0" step="0.01" value={reserveDraft.value} onChange={e => setReserveDraft(d => ({ ...d, value: e.target.value }))} placeholder="0,00"/></label><label>Tipo (opcional)<input value={reserveDraft.kind} onChange={e => setReserveDraft(d => ({ ...d, kind: e.target.value }))} placeholder="Ex.: CDB, conta, cripto, poupança"/></label><label>Descrição (opcional)<input value={reserveDraft.description} onChange={e => setReserveDraft(d => ({ ...d, description: e.target.value }))} placeholder="Ex.: Reserva para apartamento"/></label><button className="primary-button full-width" type="submit"><Check size={17}/> Criar reserva</button><p className="form-note">Os dados ficam na sessão atual do protótipo; ainda não há salvamento permanente.</p></form></div></div>}
+      {reserveModal === 'movement' && <div className="modal-backdrop" onClick={() => setReserveModal(null)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-header"><div><h2>Movimentar reserva</h2><p>Registre uma entrada ou retirada de dinheiro guardado.</p></div><button className="icon-button" onClick={() => setReserveModal(null)} aria-label="Fechar"><X size={18}/></button></div><form onSubmit={saveReserveMovement}><label>Reserva<select required value={movementDraft.reserveId} onChange={e => setMovementDraft(d => ({ ...d, reserveId: e.target.value }))}>{reserves.map(r => <option key={r.id} value={r.id}>{r.name} — {brl(r.value)}</option>)}</select></label><div className="type-switch"><button type="button" className={movementDraft.type === 'Entrada' ? 'selected income-selected' : ''} onClick={() => setMovementDraft(d => ({ ...d, type: 'Entrada' }))}>Entrada</button><button type="button" className={movementDraft.type === 'Saída' ? 'selected expense-selected' : ''} onClick={() => setMovementDraft(d => ({ ...d, type: 'Saída' }))}>Retirada</button></div><label>Valor (R$)<input required type="number" min="0.01" step="0.01" value={movementDraft.value} onChange={e => setMovementDraft(d => ({ ...d, value: e.target.value }))} placeholder="0,00"/></label><label>Descrição<input required value={movementDraft.note} onChange={e => setMovementDraft(d => ({ ...d, note: e.target.value }))} placeholder="Ex.: aporte mensal"/></label><button className="primary-button full-width" type="submit"><Check size={17}/> Registrar movimentação</button><p className="form-note">A movimentação atualiza o saldo da reserva e aparece no histórico.</p></form></div></div>}
       {modal && <div className="modal-backdrop" onClick={() => setModal(false)}><div className="modal" onClick={e => e.stopPropagation()}><div className="modal-header"><div><h2>Novo lançamento</h2><p>Registre uma entrada ou saída.</p></div><button className="icon-button" onClick={() => setModal(false)} aria-label="Fechar"><X size={18}/></button></div><form onSubmit={saveTransaction}><div className="type-switch"><button type="button" className={draft.type==='Despesa'?'selected expense-selected':''} onClick={() => setDraft(d=>({...d,type:'Despesa'}))}>Despesa</button><button type="button" className={draft.type==='Receita'?'selected income-selected':''} onClick={() => setDraft(d=>({...d,type:'Receita'}))}>Receita</button></div><label>Descrição<input required value={draft.name} onChange={e=>setDraft(d=>({...d,name:e.target.value}))} placeholder="Ex.: mercado, salário"/></label>{draft.type==='Despesa' && <label>Categoria<select value={draft.category} onChange={e=>setDraft(d=>({...d,category:e.target.value}))}>{['Alimentação','Transporte','Casa','Lazer','Saúde','Educação','Outros'].map(c=><option key={c}>{c}</option>)}</select></label>}<label>Valor (R$)<input required type="number" min="0.01" step="0.01" value={draft.value} onChange={e=>setDraft(d=>({...d,value:e.target.value}))} placeholder="0,00"/></label><button className="primary-button full-width" type="submit"><Check size={17}/> Salvar lançamento</button><p className="form-note">Por enquanto, este lançamento fica apenas na sessão atual do protótipo.</p></form></div></div>}
 
       {notice && <div className="toast"><CircleHelp size={17}/><span>{notice}</span><button onClick={()=>setNotice('')} aria-label="Fechar"><X size={15}/></button></div>}
