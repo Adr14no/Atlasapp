@@ -30,12 +30,12 @@ const initialTransactions: Transaction[] = [
 
 const brl = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const formatMoneyInput = (raw: string) => {
-  const digits = raw.replace(/\\D/g, '');
+  const digits = raw.replace(/\D/g, '');
   const cents = Number(digits || '0');
   return (cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 };
 const moneyInputFromNumber = (value: number) => value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const parseMoneyInput = (raw: string) => Number(raw.replace(/\\./g, '').replace(',', '.'));
+const parseMoneyInput = (raw: string) => Number(raw.replace(/\./g, '').replace(',', '.'));
 const initialReserves: Reserve[] = [];
 
 function App() {
