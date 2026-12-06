@@ -17,6 +17,7 @@ const timeSlots = Array.from({length:16},(_,i)=>`${String(i+7).padStart(2,'0')}:
 
 export default function Agenda() {
  const [selected,setSelected] = useState(new Date());
+ const key=dateKey(selected);
  const [month,setMonth] = useState(new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const [calendarOpen,setCalendarOpen] = useState(false);
  const [records,setRecords] = useState<Record<string,DayRecord>>(readRecords);
@@ -33,7 +34,6 @@ export default function Agenda() {
  const [noteDraft,setNoteDraft] = useState({title:'',text:''});
  const [editingNote,setEditingNote] = useState<number|null>(null);
  const [notice,setNotice] = useState('');
- const key=dateKey(selected);
  const day=records[key] ?? blankDay();
  const updateDay=(patch:Partial<DayRecord>)=>setRecords(prev=>({...prev,[key]:{...(prev[key]??blankDay()),...patch}}));
  const monthDays=useMemo(()=>{const first=new Date(month.getFullYear(),month.getMonth(),1);const start=first.getDay();const count=new Date(month.getFullYear(),month.getMonth()+1,0).getDate();return [...Array(start).fill(null),...Array.from({length:count},(_,i)=>i+1)];},[month]);
