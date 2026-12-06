@@ -9,9 +9,10 @@ import {
 import Agenda from './Agenda';
 import Projects from './Projects';
 import Habits from './Habits';
+import Health from './Health';
 import './styles.css';
 
-type Tab = 'Início' | 'Agenda' | 'Projetos' | 'Hábitos' | 'Finanças';
+type Tab = 'Início' | 'Agenda' | 'Projetos' | 'Hábitos' | 'Saúde' | 'Finanças';
 type Transaction = { id: number; name: string; category: string; value: number; type: 'Receita' | 'Despesa'; date: string };
 type ReserveMovement = { id: number; type: 'Entrada' | 'Saída'; value: number; note: string; date: string };
 type Reserve = { id: number; name: string; value: number; kind: string; description: string; movements: ReserveMovement[] };
@@ -21,6 +22,7 @@ const navigation: { label: Tab; icon: React.ElementType }[] = [
   { label: 'Agenda', icon: CalendarDays },
   { label: 'Projetos', icon: FolderKanban },
   { label: 'Hábitos', icon: Repeat2 },
+  { label: 'Saúde', icon: Activity },
   { label: 'Finanças', icon: Wallet },
 ];
 
@@ -112,7 +114,7 @@ function App() {
     setModal(false);
   };
 
-  const pageTitle = active === 'Finanças' ? 'Seu dinheiro, sob controle.' : active === 'Início' ? 'Bom dia. Vamos organizar seu dia.' : active === 'Agenda' ? 'Planeje seu dia.' : active === 'Projetos' ? 'Transforme objetivos em entregas.' : active === 'Hábitos' ? 'Pequenas ações, consistência ao longo do tempo.' : active;
+  const pageTitle = active === 'Finanças' ? 'Seu dinheiro, sob controle.' : active === 'Início' ? 'Bom dia. Vamos organizar seu dia.' : active === 'Agenda' ? 'Planeje seu dia.' : active === 'Projetos' ? 'Transforme objetivos em entregas.' : active === 'Hábitos' ? 'Pequenas ações, consistência ao longo do tempo.' : active === 'Saúde' ? 'Cuide do sono, da hidratação e da atividade física.' : active;
   const PageIcon = navigation.find(item => item.label === active)?.icon ?? LayoutDashboard;
 
   return (
@@ -132,7 +134,7 @@ function App() {
       <main className="main-content">
         <header className="topbar"><button className="mobile-menu" aria-label="Menu" onClick={() => setNotice('Use a navegação inferior no celular.')}><Menu size={20}/></button><div className="breadcrumb">Atlas <ChevronRight size={14}/> <span>{active}</span></div><div className="topbar-actions"><span className="today-label">Sexta-feira, 4 de dezembro</span><button className="icon-button" aria-label="Notificações" onClick={() => setNotice('Central de notificações será conectada posteriormente.')}><Bell size={18}/><i /></button></div></header>
 
-        <section className="page-header"><div><div className="eyebrow"><PageIcon size={15}/>{active.toUpperCase()}</div><h1>{pageTitle}</h1><p>{active === 'Finanças' ? 'Acompanhe suas contas, compromissos e decisões financeiras em um só lugar.' : active === 'Agenda' ? 'Organize prioridades, compromissos e hábitos cotidianos em um planner.' : active === 'Projetos' ? 'Organize objetivos, fases, tarefas e prazos em um só lugar.' : active === 'Hábitos' ? 'Cadastre hábitos recorrentes e acompanhe sua execução. Eles são sincronizados com os dias correspondentes da Agenda.' : active === 'Início' ? 'Acompanhe um resumo das suas finanças, projetos e organização diária.' : 'Esta área será construída seguindo as definições aprovadas para o Atlas.'}</p></div>{active === 'Finanças' && <button className="primary-button" onClick={() => { setEditingTransactionId(null); setDraft({ name: '', category: 'Alimentação', type: 'Despesa', value: '' }); setModal(true); }}><Plus size={18}/> Novo lançamento</button>}</section>
+        <section className="page-header"><div><div className="eyebrow"><PageIcon size={15}/>{active.toUpperCase()}</div><h1>{pageTitle}</h1><p>{active === 'Finanças' ? 'Acompanhe suas contas, compromissos e decisões financeiras em um só lugar.' : active === 'Agenda' ? 'Organize prioridades, compromissos e hábitos cotidianos em um planner.' : active === 'Projetos' ? 'Organize objetivos, fases, tarefas e prazos em um só lugar.' : active === 'Hábitos' ? 'Cadastre hábitos recorrentes e acompanhe sua execução. Eles são sincronizados com os dias correspondentes da Agenda.' : active === 'Saúde' ? 'Registre sono, hidratação, treinos e seu bem-estar diário.' : active === 'Início' ? 'Acompanhe um resumo das suas finanças, projetos e organização diária.' : 'Esta área será construída seguindo as definições aprovadas para o Atlas.'}</p></div>{active === 'Finanças' && <button className="primary-button" onClick={() => { setEditingTransactionId(null); setDraft({ name: '', category: 'Alimentação', type: 'Despesa', value: '' }); setModal(true); }}><Plus size={18}/> Novo lançamento</button>}</section>
 
         
 {active === 'Início' ? <div className="dashboard-content atlas-home">
@@ -160,7 +162,7 @@ function App() {
       </section>
       <div className="atlas-home-lower">
         <section className="atlas-home-wellbeing">
-          <div className="atlas-home-section-title"><Activity size={18}/><strong>Bem-estar</strong><button className="text-button" onClick={()=>setActive('Agenda')}>Detalhes <ChevronRight size={14}/></button></div>
+          <div className="atlas-home-section-title"><Activity size={18}/><strong>Bem-estar</strong><button className="text-button" onClick={()=>setActive('Saúde')}>Detalhes <ChevronRight size={14}/></button></div>
           <div className="atlas-home-sleep"><Moon size={18}/><div><small>Sono</small><strong>{sleepText}</strong></div><span>{sleep ? moods[sleep.feeling] || '—' : 'Como se sentiu?'}</span></div>
           <div className="atlas-home-water"><div className="atlas-home-water-top"><Droplets size={18}/><div><small>Água consumida</small><strong>{(water/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} L <span>/ {(waterGoal/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} L</span></strong></div><b>{Math.round(water/waterGoal*100)}%</b></div><div className="wellness-progress"><i style={{width:`${Math.min(100,water/waterGoal*100)}%`}}/></div><small>{waterGoal>water ? `Faltam ${((waterGoal-water)/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} L para a meta` : 'Meta diária atingida'}</small></div>
         </section>
@@ -208,7 +210,7 @@ function App() {
             <article className="panel insights-panel"><div className="panel-title-row"><div><h2><Sparkles size={17}/> Atlas sugere</h2><p>Análises e oportunidades</p></div></div><div className="insight-item"><span className="insight-badge amber">Planejamento</span><strong>Parcela chegando ao fim</strong><p>Quando uma parcela de R$ 350 terminar, considere direcionar esse valor para sua reserva.</p><button className="text-button" onClick={() => setNotice('Sugestão anotada para consideração. Nenhuma movimentação financeira será feita.')}>Considerar sugestão <ChevronRight size={14}/></button></div><div className="insight-item"><span className="insight-badge green">Orçamento</span><strong>Monitore seus limites</strong><p>O Atlas avisará ao alcançar 80% e 100% dos orçamentos configurados.</p></div></article></section>
 
           {fullView && <section className="content-grid"><article className="panel"><div className="panel-title-row"><div><h2>Contas e cartões</h2><p>Visão dos saldos e faturas cadastrados</p></div></div><div className="account-row"><span className="soft-icon"><Wallet size={18}/></span><div><strong>Conta principal</strong><small>Saldo demonstrativo</small></div><strong>{brl(8300)}</strong></div><div className="account-row"><span className="soft-icon"><CreditCard size={18}/></span><div><strong>Cartão principal</strong><small>Fatura ilustrativa · vence dia 10</small></div><strong>{brl(1870)}</strong></div></article><article className="panel"><div className="panel-title-row"><div><h2>Previsão financeira</h2><p>Próximos 30 dias · exemplo</p></div></div><div className="forecast-row"><span>Receitas previstas</span><strong className="positive">{brl(9850)}</strong></div><div className="forecast-row"><span>Compromissos previstos</span><strong>{brl(4100)}</strong></div><div className="forecast-total"><span>Saldo estimado</span><strong>{brl(5750)}</strong></div></article></section>}
-        </div> : active === 'Agenda' ? <Agenda /> : active === 'Projetos' ? <Projects /> : active === 'Hábitos' ? <Habits /> : <section className="empty-module panel"><span className="empty-icon"><PageIcon size={24}/></span><h2>Vamos construir esta área.</h2><p>As definições e o protótipo desta área já foram discutidos. A implementação será feita módulo a módulo, preservando o padrão visual Atlas.</p><button className="secondary-button" onClick={() => setActive('Início')}>Voltar para Início</button></section>}
+        </div> : active === 'Agenda' ? <Agenda /> : active === 'Projetos' ? <Projects /> : active === 'Hábitos' ? <Habits /> : active === 'Saúde' ? <Health /> : <section className="empty-module panel"><span className="empty-icon"><PageIcon size={24}/></span><h2>Vamos construir esta área.</h2><p>As definições e o protótipo desta área já foram discutidos. A implementação será feita módulo a módulo, preservando o padrão visual Atlas.</p><button className="secondary-button" onClick={() => setActive('Início')}>Voltar para Início</button></section>}
       </main>
 
       <nav className="mobile-nav">{navigation.map(item => {const Icon=item.icon;return <button key={item.label} className={active===item.label?'mobile-nav-item active':'mobile-nav-item'} onClick={()=>setActive(item.label)}><Icon size={19}/><span>{item.label}</span></button>;})}</nav>
