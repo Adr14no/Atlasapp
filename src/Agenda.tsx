@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Wellness from './Wellness';
 import { CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Plus, Utensils, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
 
@@ -7,7 +7,8 @@ type PlannerEvent = { id:number; time:string; title:string };
 type PlannerNote = { id:number; title:string; text:string };
 type DayRecord = { wake:string; sleep:string; mood:number; tasks:PlannerTask[]; events:PlannerEvent[]; notes:PlannerNote[]; meals:string[]; water:number; exercise:string };
 const weekdays = ['D','S','T','Q','Q','S','S'];
-const blankDay = ():DayRecord => ({wake:'',sleep:'',mood:1,tasks:[],events:[],notes:[],meals:['','','',''],water:0,exercise:'nenhum'});\nconst AGENDA_STORAGE_KEY='atlas-agenda-v1';\nconst readRecords=():Record<string,DayRecord>=>{try{return JSON.parse(localStorage.getItem(AGENDA_STORAGE_KEY)||'{}');}catch{return {};}};
+const blankDay = ():DayRecord => ({wake:'',sleep:'',mood:1,tasks:[],events:[],notes:[],meals:['','','',''],water:0,exercise:'nenhum'});
+const AGENDA_STORAGE_KEY='atlas-agenda-v1';\nconst readRecords=():Record<string,DayRecord>=>{try{return JSON.parse(localStorage.getItem(AGENDA_STORAGE_KEY)||'{}');}catch{return {};}};
 const dateKey = (d:Date) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const prettyDate = (d:Date) => d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 const timeSlots = Array.from({length:16},(_,i)=>`${String(i+7).padStart(2,'0')}:00`);
