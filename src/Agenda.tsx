@@ -1,13 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import Wellness from './Wellness';
-import { CalendarDays, ChevronLeft, ChevronRight, Clock3, ClipboardList, Droplets, Dumbbell, Moon, Plus, Smile, Utensils, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Plus, Utensils, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
 
 type PlannerTask = { id:number; text:string; done:boolean };
 type PlannerEvent = { id:number; time:string; title:string };
 type PlannerNote = { id:number; title:string; text:string };
 type DayRecord = { wake:string; sleep:string; mood:number; tasks:PlannerTask[]; events:PlannerEvent[]; notes:PlannerNote[]; meals:string[]; water:number; exercise:string };
-const moods = ['😊','😐','😟','😣','😵‍💫'];
-const moodNames = ['Muito bem','Bem','Neutro','Difícil','Muito difícil'];
 const weekdays = ['D','S','T','Q','Q','S','S'];
 const blankDay = ():DayRecord => ({wake:'',sleep:'',mood:1,tasks:[],events:[],notes:[],meals:['','','',''],water:0,exercise:'nenhum'});
 const dateKey = (d:Date) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
