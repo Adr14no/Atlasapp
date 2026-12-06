@@ -41,7 +41,7 @@ const parseMoneyInput = (raw: string) => Number(raw.replace(/\./g, '').replace('
 const initialReserves: Reserve[] = [];
 
 function App() {
-  const [active, setActive] = useState<Tab>('Finanças');
+  const [active, setActive] = useState<Tab>('Início');
   const [expanded, setExpanded] = useState(false);
   const [fullView, setFullView] = useState(false);
   const [monthlyBudget, setMonthlyBudget] = useState(7000);
@@ -63,6 +63,12 @@ function App() {
     income: transactions.filter(t => t.type === 'Receita').reduce((sum, t) => sum + t.value, 0),
     expenses: transactions.filter(t => t.type === 'Despesa').reduce((sum, t) => sum + t.value, 0),
   }), [transactions]);
+  const dashboardProjects = useMemo(() => { try { const raw = localStorage.getItem('atlas-projects-v1'); return raw ? JSON.parse(raw) as Array<{status:string;tasks:Array<{done:boolean}>}> : []; } catch { return []; } }, [active]);
+  const projectCount = dashboardProjects.length;
+  const activeProjectCount = dashboardProjects.filter(p => p.status === 'Em andamento').length;
+  const completedProjectCount = dashboardProjects.filter(p => p.status === 'Concluído').length;
+  const projectTasks = dashboardProjects.reduce((sum, p) => sum + (p.tasks?.length || 0), 0);
+  const completedProjectTasks = dashboardProjects.reduce((sum, p) => sum + (p.tasks?.filter(t => t.done).length || 0), 0);
   const cardSpend = 1540;
   const expenseRatio = Math.min(100, (totals.expenses / monthlyBudget) * 100);
   const cardRatio = Math.min(100, (cardSpend / cardLimit) * 100);
@@ -131,7 +137,21 @@ function App() {
 
         <section className="page-header"><div><div className="eyebrow"><PageIcon size={15}/>{active.toUpperCase()}</div><h1>{pageTitle}</h1><p>{active === 'Finanças' ? 'Acompanhe suas contas, compromissos e decisões financeiras em um só lugar.' : active === 'Agenda' ? 'Organize prioridades, compromissos e hábitos cotidianos em um planner.' : active === 'Projetos' ? 'Organize objetivos, fases, tarefas e prazos em um só lugar.' : 'Esta área será construída seguindo as definições aprovadas para o Atlas.'}</p></div>{active === 'Finanças' && <button className="primary-button" onClick={() => { setEditingTransactionId(null); setDraft({ name: '', category: 'Alimentação', type: 'Despesa', value: '' }); setModal(true); }}><Plus size={18}/> Novo lançamento</button>}</section>
 
-        {active === 'Finanças' ? <div className="finance-content">
+        
+{active === 'Início' ? <div className="dashboard-content">
+  <section className="dashboard-welcome panel"><div><span className="dashboard-kicker"><Sparkles size={15}/> VISÃO GERAL DO ATLAS</span><h2>Seu espaço. Suas prioridades.</h2><p>Um panorama rápido das áreas da sua vida para decidir onde concentrar sua atenção hoje.</p></div><button className="primary-button" onClick={() => setActive('Agenda')}><CalendarDays size={17}/> Organizar meu dia</button></section>
+  <section className="dashboard-metrics">
+    <button className="dashboard-metric dashboard-balance" onClick={() => setActive('Finanças')}><span><Wallet size={17}/> Saldo ilustrativo</span><strong>{brl(totals.income - totals.expenses)}</strong><small>Receitas menos despesas registradas · abrir Finanças</small></button>
+    <button className="dashboard-metric" onClick={() => setActive('Finanças')}><span className="dashboard-metric-label"><ArrowDownLeft size={16}/> Receitas</span><strong className="positive">{brl(totals.income)}</strong><small>Entradas cadastradas nesta sessão</small></button>
+    <button className="dashboard-metric" onClick={() => setActive('Finanças')}><span className="dashboard-metric-label"><ArrowUpRight size={16}/> Despesas</span><strong>{brl(totals.expenses)}</strong><small>{Math.round(expenseRatio)}% do orçamento ilustrativo</small><div className="progress-track"><div className="progress-fill" style={{width:expenseRatio+'%',background:expenseRatio>=100?'#c65c4b':expenseRatio>=80?'#d49a42':'#39835d'}}/></div></button>
+  </section>
+  <section className="dashboard-columns">
+    <article className="panel dashboard-panel"><div className="panel-title-row"><div><h2><FolderKanban size={17}/> Projetos</h2><p>Andamento dos objetivos cadastrados</p></div><button className="text-button" onClick={()=>setActive('Projetos')}>Abrir projetos <ChevronRight size={15}/></button></div><div className="dashboard-project-stats"><div><strong>{projectCount}</strong><span>Total</span></div><div><strong>{activeProjectCount}</strong><span>Em andamento</span></div><div><strong>{completedProjectCount}</strong><span>Concluídos</span></div></div><div className="dashboard-task-progress"><div><span>Tarefas concluídas</span><strong>{completedProjectTasks}/{projectTasks}</strong></div><div className="progress-track"><div className="progress-fill" style={{width:(projectTasks?completedProjectTasks/projectTasks*100:0)+'%'}}/></div><small>{projectTasks?Math.round(completedProjectTasks/projectTasks*100):0}% das tarefas marcadas como concluídas</small></div>{projectCount===0&&<p className="dashboard-empty-note">Quando você cadastrar projetos, o resumo aparecerá aqui.</p>}</article>
+    <article className="panel dashboard-panel"><div className="panel-title-row"><div><h2><CalendarDays size={17}/> Agenda</h2><p>Planejamento e compromissos</p></div><button className="text-button" onClick={()=>setActive('Agenda')}>Abrir agenda <ChevronRight size={15}/></button></div><div className="dashboard-shortcut"><span className="dashboard-shortcut-icon"><ClipboardList size={20}/></span><div><strong>Organize as prioridades</strong><p>Consulte tarefas, eventos, anotações e seu planejamento diário na Agenda.</p></div></div><button className="secondary-button" onClick={()=>setActive('Agenda')}>Planejar meu dia</button></article>
+    <article className="panel dashboard-panel"><div className="panel-title-row"><div><h2><Repeat2 size={17}/> Hábitos e bem-estar</h2><p>Rotina e consistência</p></div><button className="text-button" onClick={()=>setActive('Hábitos')}>Abrir hábitos <ChevronRight size={15}/></button></div><div className="dashboard-shortcut"><span className="dashboard-shortcut-icon"><Activity size={20}/></span><div><strong>Construa sua rotina</strong><p>O módulo de hábitos ainda será desenvolvido. Acesso direto para acompanhar quando estiver disponível.</p></div></div></article>
+    <article className="panel dashboard-panel"><div className="panel-title-row"><div><h2><PiggyBank size={17}/> Reservas</h2><p>Valores guardados no módulo financeiro</p></div><button className="text-button" onClick={()=>setActive('Finanças')}>Ver reservas <ChevronRight size={15}/></button></div><div className="dashboard-reserve-total"><strong>{brl(reserveTotal)}</strong><span>{reserves.length} {reserves.length===1?'reserva cadastrada':'reservas cadastradas'}</span></div><p className="dashboard-empty-note">As reservas são mantidas na sessão atual do protótipo.</p></article>
+  </section>
+</div> : active === 'Finanças' ? <div className="finance-content">
           <div className="view-switch"><button className={!fullView ? 'selected' : ''} onClick={() => setFullView(false)}>Resumo</button><button className={fullView ? 'selected' : ''} onClick={() => setFullView(true)}>Visão completa</button><span className="view-note">Visão {fullView ? 'detalhada' : 'rápida'}</span></div>
 
           <section className="summary-grid">
@@ -166,7 +186,7 @@ function App() {
             <article className="panel insights-panel"><div className="panel-title-row"><div><h2><Sparkles size={17}/> Atlas sugere</h2><p>Análises e oportunidades</p></div></div><div className="insight-item"><span className="insight-badge amber">Planejamento</span><strong>Parcela chegando ao fim</strong><p>Quando uma parcela de R$ 350 terminar, considere direcionar esse valor para sua reserva.</p><button className="text-button" onClick={() => setNotice('Sugestão anotada para consideração. Nenhuma movimentação financeira será feita.')}>Considerar sugestão <ChevronRight size={14}/></button></div><div className="insight-item"><span className="insight-badge green">Orçamento</span><strong>Monitore seus limites</strong><p>O Atlas avisará ao alcançar 80% e 100% dos orçamentos configurados.</p></div></article></section>
 
           {fullView && <section className="content-grid"><article className="panel"><div className="panel-title-row"><div><h2>Contas e cartões</h2><p>Visão dos saldos e faturas cadastrados</p></div></div><div className="account-row"><span className="soft-icon"><Wallet size={18}/></span><div><strong>Conta principal</strong><small>Saldo demonstrativo</small></div><strong>{brl(8300)}</strong></div><div className="account-row"><span className="soft-icon"><CreditCard size={18}/></span><div><strong>Cartão principal</strong><small>Fatura ilustrativa · vence dia 10</small></div><strong>{brl(1870)}</strong></div></article><article className="panel"><div className="panel-title-row"><div><h2>Previsão financeira</h2><p>Próximos 30 dias · exemplo</p></div></div><div className="forecast-row"><span>Receitas previstas</span><strong className="positive">{brl(9850)}</strong></div><div className="forecast-row"><span>Compromissos previstos</span><strong>{brl(4100)}</strong></div><div className="forecast-total"><span>Saldo estimado</span><strong>{brl(5750)}</strong></div></article></section>}
-        </div> : active === 'Agenda' ? <Agenda /> : active === 'Projetos' ? <Projects /> : <section className="empty-module panel"><span className="empty-icon"><PageIcon size={24}/></span><h2>Vamos construir {active.toLowerCase()}.</h2><p>As definições e o protótipo desta área já foram discutidos. A implementação será feita módulo a módulo, preservando o padrão visual Atlas.</p><button className="secondary-button" onClick={() => setActive('Finanças')}>Voltar para Finanças</button></section>}
+        </div> : active === 'Agenda' ? <Agenda /> : active === 'Projetos' ? <Projects /> : <section className="empty-module panel"><span className="empty-icon"><PageIcon size={24}/></span><h2>Vamos construir {active.toLowerCase()}.</h2><p>As definições e o protótipo desta área já foram discutidos. A implementação será feita módulo a módulo, preservando o padrão visual Atlas.</p><button className="secondary-button" onClick={() => setActive('Início')}>Voltar para Início</button></section>}
       </main>
 
       <nav className="mobile-nav">{navigation.map(item => {const Icon=item.icon;return <button key={item.label} className={active===item.label?'mobile-nav-item active':'mobile-nav-item'} onClick={()=>setActive(item.label)}><Icon size={19}/><span>{item.label}</span></button>;})}</nav>
