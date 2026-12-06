@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Bell, Droplets, Moon, Dumbbell, Plus, Trash2, Clock3, Target, Activity } from 'lucide-react';
+import { Bell, Droplets, Moon, Dumbbell, Plus, Trash2, Target } from 'lucide-react';
 
 type WaterEntry = { id:number; date:string; ml:number; time:string };
 type SleepEntry = { date:string; bedtime:string; wake:string; feeling:number };
