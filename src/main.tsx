@@ -138,25 +138,44 @@ function App() {
         <section className="page-header"><div><div className="eyebrow"><PageIcon size={15}/>{active.toUpperCase()}</div><h1>{pageTitle}</h1><p>{active === 'Finanças' ? 'Acompanhe suas contas, compromissos e decisões financeiras em um só lugar.' : active === 'Agenda' ? 'Organize prioridades, compromissos e hábitos cotidianos em um planner.' : active === 'Projetos' ? 'Organize objetivos, fases, tarefas e prazos em um só lugar.' : active === 'Início' ? 'Acompanhe um resumo das suas finanças, projetos e organização diária.' : 'Esta área será construída seguindo as definições aprovadas para o Atlas.'}</p></div>{active === 'Finanças' && <button className="primary-button" onClick={() => { setEditingTransactionId(null); setDraft({ name: '', category: 'Alimentação', type: 'Despesa', value: '' }); setModal(true); }}><Plus size={18}/> Novo lançamento</button>}</section>
 
         
-{active === 'Início' ? <div className="dashboard-content" style={{display:'grid',gap:24,paddingBottom:12}}>
-  <div style={{display:'flex',alignItems:'baseline',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
-    <div><span className="dashboard-kicker"><Sparkles size={14}/> PANORAMA</span><h2 style={{fontFamily:'Manrope,sans-serif',fontSize:23,fontWeight:700,color:'#2c3b31',margin:'8px 0 0'}}>Tudo em um só olhar.</h2></div>
-    <button className="text-button" onClick={()=>setActive('Agenda')}>Ver meu dia <ChevronRight size={15}/></button>
-  </div>
-  <div style={{display:'grid',gap:0,borderTop:'1px solid #e8eee9'}}>
-    <button onClick={()=>setActive('Finanças')} style={{display:'flex',alignItems:'center',gap:15,textAlign:'left',padding:'17px 2px',border:0,borderBottom:'1px solid #e8eee9',background:'transparent',color:'#34463a',cursor:'pointer',width:'100%'}}>
-      <span style={{color:'#39835d',width:24,display:'grid',placeItems:'center'}}><Wallet size={20}/></span><span style={{flex:1,minWidth:0}}><strong style={{display:'block',fontSize:13,fontWeight:700}}>Finanças</strong><small style={{display:'block',fontSize:11,color:'#87948b',marginTop:4}}>{transactions.length} lançamentos registrados · valores ocultos</small></span><ChevronRight size={17} color="#9aa69e"/>
-    </button>
-    <button onClick={()=>setActive('Projetos')} style={{display:'flex',alignItems:'center',gap:15,textAlign:'left',padding:'17px 2px',border:0,borderBottom:'1px solid #e8eee9',background:'transparent',color:'#34463a',cursor:'pointer',width:'100%'}}>
-      <span style={{color:'#39835d',width:24,display:'grid',placeItems:'center'}}><FolderKanban size={20}/></span><span style={{flex:1,minWidth:0}}><strong style={{display:'block',fontSize:13,fontWeight:700}}>Projetos</strong><small style={{display:'block',fontSize:11,color:'#87948b',marginTop:4}}>{projectCount} projetos · {completedProjectTasks}/{projectTasks} tarefas concluídas</small></span><ChevronRight size={17} color="#9aa69e"/>
-    </button>
-    <button onClick={()=>setActive('Hábitos')} style={{display:'flex',alignItems:'center',gap:15,textAlign:'left',padding:'17px 2px',border:0,borderBottom:'1px solid #e8eee9',background:'transparent',color:'#34463a',cursor:'pointer',width:'100%'}}>
-      <span style={{color:'#39835d',width:24,display:'grid',placeItems:'center'}}><Repeat2 size={20}/></span><span style={{flex:1,minWidth:0}}><strong style={{display:'block',fontSize:13,fontWeight:700}}>Hábitos</strong><small style={{display:'block',fontSize:11,color:'#87948b',marginTop:4}}>Acompanhamento da rotina</small></span><ChevronRight size={17} color="#9aa69e"/>
-    </button>
-    <button onClick={()=>setActive('Agenda')} style={{display:'flex',alignItems:'center',gap:15,textAlign:'left',padding:'17px 2px',border:0,borderBottom:'1px solid #e8eee9',background:'transparent',color:'#34463a',cursor:'pointer',width:'100%'}}>
-      <span style={{color:'#39835d',width:24,display:'grid',placeItems:'center'}}><CalendarDays size={20}/></span><span style={{flex:1,minWidth:0}}><strong style={{display:'block',fontSize:13,fontWeight:700}}>Agenda</strong><small style={{display:'block',fontSize:11,color:'#87948b',marginTop:4}}>Tarefas e compromissos do dia</small></span><ChevronRight size={17} color="#9aa69e"/>
-    </button>
-  </div>
+{active === 'Início' ? <div className="dashboard-content atlas-home">
+  {(() => {
+    const today = new Date();
+    const key = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    let wellness:any = {};
+    let agenda:any = {};
+    try { wellness = JSON.parse(localStorage.getItem('atlas-wellness-v1') || '{}'); } catch {}
+    try { agenda = JSON.parse(localStorage.getItem('atlas-agenda-v1') || '{}'); } catch {}
+    const water = (wellness.waterEntries || []).filter((e:any)=>e.date===key).reduce((s:number,e:any)=>s+e.ml,0);
+    const waterGoal = wellness.waterGoal || 2000;
+    const sleep = (wellness.sleepEntries || []).find((e:any)=>e.date===key);
+    const sleepMinutes = sleep ? (()=>{const [sh,sm]=sleep.bedtime.split(':').map(Number),[eh,em]=sleep.wake.split(':').map(Number);let m=eh*60+em-(sh*60+sm);return m<=0?m+1440:m;})() : 0;
+    const sleepText = sleepMinutes ? `${Math.floor(sleepMinutes/60)}h ${sleepMinutes%60}min` : 'Não registrado';
+    const moods = ['😫 Péssimo','😴 Cansado','😐 Regular','🙂 Bem','🤩 Excelente'];
+    const tasks = agenda[key]?.tasks || [];
+    const done = tasks.filter((t:any)=>t.done).length;
+    const pct = tasks.length ? Math.round(done/tasks.length*100) : 0;
+    return <>
+      <div className="atlas-home-heading"><div><span className="dashboard-kicker"><Sparkles size={14}/> PANORAMA DO DIA</span><h2>Seu dia, em resumo.</h2></div><button className="text-button" onClick={()=>setActive('Agenda')}>Abrir agenda <ChevronRight size={15}/></button></div>
+      <section className="atlas-home-finance" onClick={()=>setActive('Finanças')} role="button" tabIndex={0} onKeyDown={e=>e.key==='Enter'&&setActive('Finanças')}>
+        <div className="atlas-home-section-title"><Wallet size={18}/><strong>Finanças</strong><span>Resumo</span><ChevronRight size={16}/></div>
+        <div className="atlas-home-finance-values"><div><small>Saldo</small><strong>{brl(totals.income-totals.expenses)}</strong></div><div><small>Despesas</small><strong>{brl(totals.expenses)}</strong></div></div>
+      </section>
+      <div className="atlas-home-lower">
+        <section className="atlas-home-wellbeing">
+          <div className="atlas-home-section-title"><Activity size={18}/><strong>Bem-estar</strong><button className="text-button" onClick={()=>setActive('Agenda')}>Detalhes <ChevronRight size={14}/></button></div>
+          <div className="atlas-home-sleep"><Moon size={18}/><div><small>Sono</small><strong>{sleepText}</strong></div><span>{sleep ? moods[sleep.feeling] || '—' : 'Como se sentiu?'}</span></div>
+          <div className="atlas-home-water"><div className="atlas-home-water-top"><Droplets size={18}/><div><small>Água consumida</small><strong>{(water/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} L <span>/ {(waterGoal/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} L</span></strong></div><b>{Math.round(water/waterGoal*100)}%</b></div><div className="wellness-progress"><i style={{width:`${Math.min(100,water/waterGoal*100)}%`}}/></div><small>{waterGoal>water ? `Faltam ${((waterGoal-water)/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} L para a meta` : 'Meta diária atingida'}</small></div>
+        </section>
+        <section className="atlas-home-reminders">
+          <div className="atlas-home-section-title"><ClipboardList size={18}/><strong>Lembretes do dia</strong><button className="text-button" onClick={()=>setActive('Agenda')}>Ver agenda <ChevronRight size={14}/></button></div>
+          <div className="atlas-home-reminder-summary"><strong>{done}/{tasks.length}</strong><span>concluídos</span><b>{pct}%</b></div><div className="wellness-progress"><i style={{width:`${pct}%`}}/></div>
+          <small>{tasks.length ? `${tasks.length-done} pendentes` : 'Nenhum lembrete registrado ainda'}</small>
+          <div className="atlas-home-projects"><FolderKanban size={18}/><div><small>Projetos em execução</small><strong>{activeProjectCount}</strong></div><button className="text-button" onClick={()=>setActive('Projetos')}>Ver projetos <ChevronRight size={14}/></button></div>
+        </section>
+      </div>
+    </>;
+  })()}
 </div> : active === 'Finanças' ? <div className="finance-content">
           <div className="view-switch"><button className={!fullView ? 'selected' : ''} onClick={() => setFullView(false)}>Resumo</button><button className={fullView ? 'selected' : ''} onClick={() => setFullView(true)}>Visão completa</button><span className="view-note">Visão {fullView ? 'detalhada' : 'rápida'}</span></div>
 
