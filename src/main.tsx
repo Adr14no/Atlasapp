@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import {
   Activity, ArrowDownLeft, ArrowUpRight, Bell, CalendarDays, ClipboardList,
   CarFront, Check, ChevronDown, ChevronRight, CircleHelp, CreditCard,
-  FolderKanban, House, LayoutDashboard, Lightbulb, Menu, Plus, Repeat2,
+  FolderKanban, House, LayoutDashboard, Lightbulb, Menu, Moon, Droplets, Plus, Repeat2,
   Settings2, Sparkles, Utensils, Wallet, X, PiggyBank, TrendingUp, History, Trash2, Pencil
 } from 'lucide-react';
 import Agenda from './Agenda';
@@ -64,11 +64,7 @@ function App() {
     expenses: transactions.filter(t => t.type === 'Despesa').reduce((sum, t) => sum + t.value, 0),
   }), [transactions]);
   const dashboardProjects = useMemo(() => { try { const raw = localStorage.getItem('atlas-projects-v1'); return raw ? JSON.parse(raw) as Array<{status:string;tasks:Array<{done:boolean}>}> : []; } catch { return []; } }, [active]);
-  const projectCount = dashboardProjects.length;
   const activeProjectCount = dashboardProjects.filter(p => p.status === 'Em andamento').length;
-  const completedProjectCount = dashboardProjects.filter(p => p.status === 'Concluído').length;
-  const projectTasks = dashboardProjects.reduce((sum, p) => sum + (p.tasks?.length || 0), 0);
-  const completedProjectTasks = dashboardProjects.reduce((sum, p) => sum + (p.tasks?.filter(t => t.done).length || 0), 0);
   const cardSpend = 1540;
   const expenseRatio = Math.min(100, (totals.expenses / monthlyBudget) * 100);
   const cardRatio = Math.min(100, (cardSpend / cardLimit) * 100);
