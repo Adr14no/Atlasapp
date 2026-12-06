@@ -184,3 +184,20 @@
 .projects-notes textarea{resize:vertical;line-height:1.6}
 @media(max-width:1000px){.projects-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.projects-overview{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.projects-stat{padding:11px}.projects-stat strong{font-size:20px}.projects-overview>.primary-button{grid-column:1/-1;width:100%}.projects-card-grid{grid-template-columns:1fr;gap:10px}.projects-card{padding:16px}.projects-detail-fields{grid-template-columns:1fr}.projects-task-form{grid-template-columns:1fr 1fr}.projects-task-form input:first-child{grid-column:1/-1}.projects-task-form .primary-button{grid-column:1/-1;width:100%}.projects-detail-head{flex-wrap:wrap}.projects-detail-head h2{font-size:18px}}
+
+/* Projetos: fases configuráveis e cálculo ponderado */
+.projects-progress-breakdown{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:#87948b;margin-top:-5px}
+.projects-progress-breakdown strong{color:#39835d}
+.projects-phase-settings{display:grid;gap:13px}
+.projects-phase-list{display:grid;gap:8px}
+.projects-phase-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 30px;gap:9px;align-items:end;padding:9px 0;border-bottom:1px solid #f0f3f0}
+.projects-phase-name,.projects-phase-weight{display:grid;gap:6px;font-size:10px;font-weight:600;color:#657369}
+.projects-phase-row input{width:100%;min-width:0;border:1px solid #dfe8e2;border-radius:9px;padding:9px;background:#fbfdfb;color:#2d3b32;font-size:11px}
+.projects-phase-row .projects-delete-task:disabled{opacity:.3;cursor:not-allowed}
+.projects-weight-total{font-size:11px;padding:10px 12px;border-radius:9px;background:#f7faf8;color:#526157}
+.projects-weight-total.valid{background:#eaf5ed;color:#39835d}
+.projects-weight-total.invalid{background:#fff5e5;color:#9a762f}
+.projects-weight-total span{font-size:10px}
+.projects-task-form{grid-template-columns:minmax(0,1.4fr) minmax(110px,1fr) 130px minmax(110px,.8fr) 90px auto}
+@media(max-width:1050px){.projects-task-form{grid-template-columns:1fr 1fr}.projects-task-form input:first-child{grid-column:1/-1}.projects-task-form .primary-button{grid-column:1/-1;width:100%}}
+@media(max-width:760px){.projects-phase-row{grid-template-columns:minmax(0,1fr) 90px 28px}.projects-phase-settings .panel-title-row{align-items:center}.projects-task-form{grid-template-columns:1fr 1fr}.projects-task-form input:first-child{grid-column:1/-1}.projects-task-form .primary-button{grid-column:1/-1;width:100%}.projects-progress-breakdown{gap:9px}}
