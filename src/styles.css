@@ -237,3 +237,43 @@
 .dashboard-reserve-total strong{font-family:Manrope,sans-serif;font-size:26px;color:#2c3b31}
 .dashboard-reserve-total span{font-size:10px;color:#87948b}
 @media(max-width:760px){.dashboard-content{gap:11px}.dashboard-welcome{align-items:flex-start;flex-direction:column;padding:17px}.dashboard-welcome h2{font-size:20px}.dashboard-welcome>.primary-button{width:100%;justify-content:center}.dashboard-metrics{grid-template-columns:1fr;gap:9px}.dashboard-metric{padding:14px 16px}.dashboard-metric>strong{font-size:22px}.dashboard-columns{grid-template-columns:1fr;gap:11px}.dashboard-panel{padding:15px}.dashboard-project-stats>div{padding:10px}.dashboard-project-stats strong{font-size:19px}}
+
+/* Atlas home: compact overview, arranged in horizontal summary areas */
+.atlas-home{gap:16px;padding-bottom:14px}
+.atlas-home-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.atlas-home-heading h2{font-family:Manrope,sans-serif;font-size:23px;letter-spacing:-.5px;color:#2c3b31;margin:7px 0 0}
+.atlas-home-finance{cursor:pointer;border:1px solid var(--border);border-radius:14px;background:#fff;padding:16px 20px;transition:border-color .15s}
+.atlas-home-finance:hover{border-color:#c7dfce}
+.atlas-home-section-title{display:flex;align-items:center;gap:9px;color:#39835d}
+.atlas-home-section-title strong{font-size:12px;color:#34463a}
+.atlas-home-section-title>span{font-size:9px;color:#87948b;margin-left:auto}
+.atlas-home-section-title>svg:last-child{color:#9aa69e;margin-left:auto}
+.atlas-home-section-title button{margin-left:auto}
+.atlas-home-finance-values{display:flex;gap:clamp(30px,9vw,110px);padding:14px 0 1px 27px}
+.atlas-home-finance-values>div{display:grid;gap:5px}
+.atlas-home-finance-values small,.atlas-home-sleep small,.atlas-home-water small,.atlas-home-projects small{font-size:10px;color:#87948b}
+.atlas-home-finance-values strong{font-family:Manrope,sans-serif;font-size:23px;letter-spacing:-.4px;color:#2c3b31}
+.atlas-home-lower{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px}
+.atlas-home-wellbeing,.atlas-home-reminders{border:1px solid var(--border);border-radius:14px;background:#fff;padding:17px 19px;min-width:0}
+.atlas-home-sleep{display:flex;align-items:center;gap:11px;padding:16px 0;border-bottom:1px solid #edf2ee;color:#39835d}
+.atlas-home-sleep>div{display:grid;gap:4px}
+.atlas-home-sleep strong{font-family:Manrope,sans-serif;font-size:20px;color:#2c3b31}
+.atlas-home-sleep>span{margin-left:auto;font-size:11px;color:#6e7c71}
+.atlas-home-water{padding-top:15px;display:grid;gap:9px}
+.atlas-home-water-top{display:flex;align-items:center;gap:10px;color:#39835d}
+.atlas-home-water-top>div{display:grid;gap:4px}
+.atlas-home-water-top strong{font-family:Manrope,sans-serif;font-size:18px;color:#2c3b31}
+.atlas-home-water-top strong span{font-size:12px;color:#87948b;font-weight:500}
+.atlas-home-water-top>b{margin-left:auto;font-size:11px;color:#39835d}
+.atlas-home-water>.wellness-progress{height:7px}
+.atlas-home-water>small,.atlas-home-reminders>small{font-size:10px;color:#87948b}
+.atlas-home-reminder-summary{display:flex;align-items:baseline;gap:7px;padding:17px 0 10px}
+.atlas-home-reminder-summary strong{font-family:Manrope,sans-serif;font-size:24px;color:#2c3b31}
+.atlas-home-reminder-summary span{font-size:10px;color:#87948b}
+.atlas-home-reminder-summary b{margin-left:auto;font-size:12px;color:#39835d}
+.atlas-home-reminders>.wellness-progress{height:7px;margin-bottom:8px}
+.atlas-home-projects{display:flex;align-items:center;gap:10px;border-top:1px solid #edf2ee;margin-top:17px;padding-top:15px;color:#39835d}
+.atlas-home-projects>div{display:grid;gap:4px}
+.atlas-home-projects strong{font-family:Manrope,sans-serif;font-size:21px;color:#2c3b31}
+.atlas-home-projects button{margin-left:auto}
+@media(max-width:760px){.atlas-home{gap:11px}.atlas-home-heading h2{font-size:20px}.atlas-home-finance{padding:14px}.atlas-home-finance-values{gap:35px;padding-left:26px}.atlas-home-finance-values strong{font-size:20px}.atlas-home-lower{grid-template-columns:1fr;gap:11px}.atlas-home-wellbeing,.atlas-home-reminders{padding:15px}.atlas-home-sleep>span{max-width:45%;text-align:right;font-size:10px}}
