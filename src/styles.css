@@ -277,3 +277,44 @@
 .atlas-home-projects strong{font-family:Manrope,sans-serif;font-size:21px;color:#2c3b31}
 .atlas-home-projects button{margin-left:auto}
 @media(max-width:760px){.atlas-home{gap:11px}.atlas-home-heading h2{font-size:20px}.atlas-home-finance{padding:14px}.atlas-home-finance-values{gap:35px;padding-left:26px}.atlas-home-finance-values strong{font-size:20px}.atlas-home-lower{grid-template-columns:1fr;gap:11px}.atlas-home-wellbeing,.atlas-home-reminders{padding:15px}.atlas-home-sleep>span{max-width:45%;text-align:right;font-size:10px}}
+
+/* Atlas Habits module and Agenda synchronization */
+.habits-page{display:grid;gap:15px;padding-bottom:18px}
+.habits-overview{padding:20px}
+.habits-overview-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:15px}
+.habits-overview h2{font-family:Manrope,sans-serif;font-size:20px;letter-spacing:-.4px;color:#2c3b31;margin:8px 0}
+.habits-overview p,.habit-create-panel .panel-title-row p,.habits-list-panel .panel-title-row p,.habits-manage-panel .panel-title-row p{font-size:11px;color:#87948b;line-height:1.6;margin:0}
+.habits-ring{width:76px;height:76px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#39835d var(--habit-pct),#e9f0eb 0);position:relative}
+.habits-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:white}
+.habits-ring strong{position:relative;font-family:Manrope,sans-serif;font-size:17px;color:#2c3b31}
+.habits-list-panel,.habit-create-panel,.habits-manage-panel{padding:19px}
+.habits-list-panel .panel-title-row h2,.habit-create-panel .panel-title-row h2,.habits-manage-panel .panel-title-row h2{display:flex;align-items:center;gap:7px}
+.habits-list{display:grid;margin-top:12px}
+.habit-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf2ee;min-width:0}
+.habit-row:last-child{border-bottom:0}
+.habit-toggle{width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;border:1px solid #dce6de;border-radius:10px;background:#fff;color:#9aa69e;cursor:pointer}
+.habit-toggle.checked{background:#e6f2e8;border-color:#c9e2ce;color:#39835d}
+.habit-row-info{display:grid;gap:5px;min-width:0;flex:1}
+.habit-row-info strong{font-size:12px;color:#34463a}
+.habit-row-info span{display:flex;align-items:center;gap:4px;font-size:10px;color:#87948b;line-height:1.5}
+.habit-row.done .habit-row-info strong{text-decoration:line-through;color:#87948b}
+.habit-status{font-size:10px;color:#87948b;white-space:nowrap}
+.habit-status.complete{color:#39835d;font-weight:600}
+.habit-row.paused{opacity:.62}
+.habit-action{display:flex;align-items:center;gap:5px;border:1px solid #e4ebe5;background:#f8fbf8;color:#627568;border-radius:8px;padding:7px 9px;font-size:10px;cursor:pointer}
+.habit-create-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}
+.habit-create-form label{display:grid;gap:6px;font-size:10px;color:#68786c}
+.habit-create-form input{width:100%;border:1px solid #e3eae4;background:#fbfdfb;border-radius:9px;padding:10px 11px;font:inherit;color:#34463a;min-width:0}
+.habit-week-select{grid-column:1/-1;display:grid;gap:9px}
+.habit-week-select>span{font-size:10px;color:#68786c}
+.habit-week-select>div{display:flex;gap:7px;flex-wrap:wrap}
+.habit-week-select button{width:37px;height:34px;border:1px solid #e1e9e2;border-radius:9px;background:#fff;color:#829087;font-size:10px;cursor:pointer}
+.habit-week-select button.selected{background:#e6f2e8;border-color:#c5dfcb;color:#39835d;font-weight:700}
+.habit-create-form>.primary-button{grid-column:1/-1}
+.agenda-habits-card{margin-bottom:15px}
+.agenda-habits-list{display:grid;margin-top:8px}
+.agenda-habits-list .planner-task{align-items:center}
+.agenda-habits-list .planner-task>span:first-of-type{display:grid;gap:4px;flex:1}
+.agenda-habits-list .planner-task>span:first-of-type strong{font-size:11px;color:#34463a}
+.agenda-habits-list .planner-task>span:first-of-type small{font-size:10px;color:#87948b}
+@media(max-width:760px){.habits-page{gap:11px}.habits-overview,.habits-list-panel,.habit-create-panel,.habits-manage-panel{padding:15px}.habits-overview h2{font-size:17px}.habits-ring{width:65px;height:65px}.habit-create-form{grid-template-columns:1fr;gap:11px}.habit-create-form>.primary-button,.habit-week-select{grid-column:auto}.habit-row{gap:9px}.habit-status{font-size:9px}.habit-row-info span{font-size:9px}}
