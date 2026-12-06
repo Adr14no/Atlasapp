@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FolderKanban, Plus, CalendarDays, Check, Trash2, ChevronLeft, Circle, Pencil, X } from 'lucide-react';
+import { FolderKanban, Plus, CalendarDays, Check, Trash2, ChevronLeft, Circle, X } from 'lucide-react';
 
 type ProjectPhase = { id:string; name:string; weight:number };
 type ProjectTask = { id:number; title:string; done:boolean; due:string; phaseId?:string; effort?:number; effortUnit?:'hours'|'days' };
