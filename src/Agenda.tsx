@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Wellness from './Wellness';
-import { readHabitStore, HABITS_STORAGE_KEY, habitDateKey } from './Habits';
+import { readHabitStore, HABITS_STORAGE_KEY } from './Habits';
 import { CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Plus, Repeat2, Utensils, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
 
 type PlannerTask = { id:number; text:string; done:boolean };
@@ -20,7 +20,7 @@ export default function Agenda() {
  const [month,setMonth] = useState(new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const [calendarOpen,setCalendarOpen] = useState(false);
  const [records,setRecords] = useState<Record<string,DayRecord>>(readRecords);
- const [habitRefresh,setHabitRefresh] = useState(0);
+ const [,setHabitRefresh] = useState(0);
  const habitStore=readHabitStore();
  const scheduledHabits=habitStore.habits.filter(h=>h.active&&h.days.includes(selected.getDay()));
  const habitCompletion=habitStore.completions[key]||{};
