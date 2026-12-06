@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Wellness from './Wellness';
-import { CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Plus, Utensils, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
+import { readHabitStore, HABITS_STORAGE_KEY, habitDateKey } from './Habits';
+import { CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Plus, Repeat2, Utensils, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
 
 type PlannerTask = { id:number; text:string; done:boolean };
 type PlannerEvent = { id:number; time:string; title:string };
@@ -19,6 +20,11 @@ export default function Agenda() {
  const [month,setMonth] = useState(new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const [calendarOpen,setCalendarOpen] = useState(false);
  const [records,setRecords] = useState<Record<string,DayRecord>>(readRecords);
+ const [habitRefresh,setHabitRefresh] = useState(0);
+ const habitStore=readHabitStore();
+ const scheduledHabits=habitStore.habits.filter(h=>h.active&&h.days.includes(selected.getDay()));
+ const habitCompletion=habitStore.completions[key]||{};
+ const toggleAgendaHabit=(id:number)=>{const next={...habitStore,completions:{...habitStore.completions,[key]:{...habitCompletion,[String(id)]:!habitCompletion[String(id)]}}};localStorage.setItem(HABITS_STORAGE_KEY,JSON.stringify(next));setHabitRefresh(v=>v+1);};
  useEffect(()=>{localStorage.setItem(AGENDA_STORAGE_KEY,JSON.stringify(records));},[records]);
  const [taskText,setTaskText] = useState('');
  const [eventModal,setEventModal] = useState(false);
@@ -38,6 +44,7 @@ export default function Agenda() {
  const changeSelected=(d:Date)=>{setSelected(d);setMonth(new Date(d.getFullYear(),d.getMonth(),1));setCalendarOpen(false);};
  return <div className="planner-page">
   <div className="planner-datebar"><div><span className="planner-eyebrow">SEU PLANEJAMENTO</span><h2>{prettyDate(selected)}</h2></div><button className="planner-calendar-trigger" onClick={()=>{setMonth(new Date(selected.getFullYear(),selected.getMonth(),1));setCalendarOpen(true);}}><CalendarDays size={18}/> Calendário mensal <ChevronRight size={16}/></button></div>
+  <section className="planner-card agenda-habits-card"><div className="planner-card-heading"><span><Repeat2 size={18}/> Hábitos programados</span><span className="planner-count">{scheduledHabits.filter(h=>habitCompletion[String(h.id)]).length}/{scheduledHabits.length}</span></div>{scheduledHabits.length?<div className="agenda-habits-list">{scheduledHabits.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(h=>{const done=!!habitCompletion[String(h.id)];return <div className="planner-task" key={h.id}><button className={done?'planner-check checked':'planner-check'} onClick={()=>toggleAgendaHabit(h.id)} aria-label={done?'Desmarcar hábito':'Concluir hábito'}>{done&&<Check size={13}/>}</button><span className={done?'done':''}><strong>{h.name}</strong><small>{h.goal||'Meta livre'} · {h.time}</small></span><span className={done?'habit-status complete':'habit-status'}>{done?'Concluído':'Pendente'}</span></div>})}</div>:<p className="planner-empty">Nenhum hábito programado para este dia. Cadastre na aba Hábitos.</p>}</section>
   <div className="planner-main-grid">
    <section className="planner-card planner-tasks"><div className="planner-card-heading"><span><ClipboardList size={18}/> Tarefas principais</span><span className="planner-count">{day.tasks.filter(t=>t.done).length}/{day.tasks.length}</span></div><form className="planner-addline" onSubmit={e=>{e.preventDefault();addTask();}}><input value={taskText} onChange={e=>setTaskText(e.target.value)} placeholder="Adicionar uma tarefa..." aria-label="Nova tarefa"/><button type="submit" aria-label="Adicionar tarefa"><Plus size={17}/></button></form><div className="planner-task-list">{day.tasks.map(t=><div className="planner-task" key={t.id}><button className={t.done?'planner-check checked':'planner-check'} onClick={()=>updateDay({tasks:day.tasks.map(x=>x.id===t.id?{...x,done:!x.done}:x)})} aria-label={t.done?'Desmarcar tarefa':'Concluir tarefa'}>{t.done&&<Check size={13}/>}</button><span className={t.done?'done':''}>{t.text}</span><button className="planner-delete" onClick={()=>updateDay({tasks:day.tasks.filter(x=>x.id!==t.id)})} aria-label="Excluir tarefa"><Trash2 size={14}/></button></div>)}{day.tasks.length===0&&<p className="planner-empty">Suas prioridades do dia aparecem aqui.</p>}</div></section>
    <section className="planner-card planner-events"><div className="planner-card-heading"><span><CalendarDays size={18}/> Eventos</span><button className="planner-add-button" onClick={()=>setEventModal(true)}><Plus size={15}/> Novo</button></div><div className="planner-timeline">{timeSlots.map(time=>{const ev=day.events.filter(e=>e.time===time);return <div className="planner-time-row" key={time}><span>{time}</span><div>{ev.map(e=><div className="planner-event" key={e.id}>{e.title}<button onClick={()=>updateDay({events:day.events.filter(x=>x.id!==e.id)})} aria-label="Excluir evento"><X size={13}/></button></div>)}</div></div>;})}{day.events.filter(e=>!timeSlots.includes(e.time)).map(e=><div className="planner-time-row" key={e.id}><span>{e.time}</span><div className="planner-event">{e.title}<button onClick={()=>updateDay({events:day.events.filter(x=>x.id!==e.id)})} aria-label="Excluir evento"><X size={13}/></button></div></div>)}</div></section>
