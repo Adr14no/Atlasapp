@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { readHabitStore, HABITS_STORAGE_KEY } from './Habits';
-import { CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Plus, Repeat2, Utensils, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, ClipboardList, Plus, Repeat2, Wallet, X, Check, Pencil, Trash2 } from 'lucide-react';
 
 type PlannerTask = { id:number; text:string; done:boolean };
 type PlannerEvent = { id:number; time:string; title:string };
@@ -50,7 +50,7 @@ export default function Agenda() {
   </div>
   <div className="planner-bottom-grid">
    <section className="planner-card"><div className="planner-card-heading"><span><Wallet size={18}/> Apontamentos</span><button className="planner-add-button" onClick={()=>{setEditingNote(null);setNoteDraft({title:'',text:''});setNoteModal(true);}}><Plus size={15}/> Novo</button></div>{day.notes.length? <div className="planner-notes">{day.notes.map(n=><article key={n.id}><div><strong>{n.title||'Anotação'}</strong><p>{n.text}</p></div><button onClick={()=>{setEditingNote(n.id);setNoteDraft({title:n.title,text:n.text});setNoteModal(true);}} aria-label="Editar apontamento"><Pencil size={14}/></button><button onClick={()=>updateDay({notes:day.notes.filter(x=>x.id!==n.id)})} aria-label="Excluir apontamento"><Trash2 size={14}/></button></article>)}</div>:<p className="planner-empty">Registre ideias, lembretes ou informações do dia.</p>}</section>
-   <section className="planner-card"><div className="planner-card-heading"><span><Utensils size={18}/> Alimentação</span></div><div className="planner-meals">{['Café da manhã','Almoço','Lanche','Jantar'].map((name,i)=><label key={name}><span>{name}</span><input value={day.meals[i]} onChange={e=>updateDay({meals:day.meals.map((v,j)=>j===i?e.target.value:v)})} placeholder="Anotar refeição"/></label>)}</div></section>
+
 
 
   </div>
