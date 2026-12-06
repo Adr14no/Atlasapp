@@ -18,7 +18,8 @@ export default function Agenda() {
  const [selected,setSelected] = useState(new Date());
  const [month,setMonth] = useState(new Date(new Date().getFullYear(),new Date().getMonth(),1));
  const [calendarOpen,setCalendarOpen] = useState(false);
- const [records,setRecords] = useState<Record<string,DayRecord>>(readRecords);\n useEffect(()=>{localStorage.setItem(AGENDA_STORAGE_KEY,JSON.stringify(records));},[records]);
+ const [records,setRecords] = useState<Record<string,DayRecord>>(readRecords);
+ useEffect(()=>{localStorage.setItem(AGENDA_STORAGE_KEY,JSON.stringify(records));},[records]);
  const [taskText,setTaskText] = useState('');
  const [eventModal,setEventModal] = useState(false);
  const [eventDraft,setEventDraft] = useState({time:'09:00',title:''});
