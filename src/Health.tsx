@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Wellness from './Wellness';
-import { CalendarDays, HeartPulse } from 'lucide-react';
+import { CalendarDays } from 'lucide-react';
 
 const todayKey=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const fromKey=(key:string)=>{const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d);};
