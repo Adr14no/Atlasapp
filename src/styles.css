@@ -318,3 +318,12 @@
 .agenda-habits-list .planner-task>span:first-of-type strong{font-size:11px;color:#34463a}
 .agenda-habits-list .planner-task>span:first-of-type small{font-size:10px;color:#87948b}
 @media(max-width:760px){.habits-page{gap:11px}.habits-overview,.habits-list-panel,.habit-create-panel,.habits-manage-panel{padding:15px}.habits-overview h2{font-size:17px}.habits-ring{width:65px;height:65px}.habit-create-form{grid-template-columns:1fr;gap:11px}.habit-create-form>.primary-button,.habit-week-select{grid-column:auto}.habit-row{gap:9px}.habit-status{font-size:9px}.habit-row-info span{font-size:9px}}
+
+/* Dedicated Atlas Health page */
+.health-page{display:grid;gap:15px}
+.health-datebar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
+.health-datebar h2{font-family:Manrope,sans-serif;font-size:17px;color:#34463a;margin:6px 0;text-transform:capitalize}
+.health-datebar p{font-size:11px;color:#87948b;margin:0;line-height:1.5}
+.health-datebar>label{display:flex;align-items:center;gap:8px;font-size:10px;color:#68786c;white-space:nowrap}
+.health-datebar input{border:1px solid #e3eae4;background:#fbfdfb;border-radius:9px;padding:9px;color:#34463a;font:inherit}
+@media(max-width:760px){.health-datebar{align-items:flex-start;flex-direction:column;padding:15px}.health-datebar>label{width:100%;justify-content:space-between}.health-datebar input{flex:1}.wellness-grid{grid-template-columns:1fr}.wellness-card:nth-child(3){grid-column:auto}}
