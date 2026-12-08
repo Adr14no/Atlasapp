@@ -18,7 +18,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
+      - name: Install frontend dependencies
         run: npm install
       - name: Compile TypeScript and build Vite
         run: npm run build
+      - name: Install backend dependencies
+        run: npm install --prefix functions
+      - name: Compile Firebase Functions
+        run: npm run build --prefix functions
