@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // User-owned records. The client can only access documents under its own UID.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Default deny for every other collection/document.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
